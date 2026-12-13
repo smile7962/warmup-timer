@@ -1,5 +1,5 @@
 // 13동작 워밍업 타이머 — 오프라인 실행용 서비스 워커
-const VER = "wt-v5";
+const VER = "wt-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
