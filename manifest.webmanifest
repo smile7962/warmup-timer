@@ -1,0 +1,17 @@
+{
+  "name": "13동작 워밍업 타이머",
+  "short_name": "워밍업 타이머",
+  "description": "13가지 워밍업 동작을 영상과 함께 자동으로 넘겨주는 운동 타이머",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120d0f",
+  "theme_color": "#120d0f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
