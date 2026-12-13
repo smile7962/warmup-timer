@@ -189,14 +189,14 @@ const M=[
 ["Cossack","코사크","한쪽으로 깊게 앉고 반대 다리는 쭉 펴요. 처음엔 절반 깊이로 하세요."],
 ["Punches","펀치","다리를 넓게 벌리고 주먹을 턱 높이에서 번갈아 앞으로 뻗어요."],
 ["Kick Step","킥 스텝","한 다리씩 앞으로 차올리며 반대 팔을 뻗어요. 높이는 편한 만큼만."],
-["Chest Opener","체스트 오프너","숙이면서 팔을 앞에서 교차했다가, 일어나며 양옆으로 크게 벌려요."],
+["Chest Opener","체스트 오프너","무릎을 살짝 굽히고 상체를 숙인 채, 팔을 앞에서 교차했다가 양옆으로 크게 벌려 가슴을 열어요."],
 ["Curtsy","커트시 런지","손은 가슴 앞에 모으고 한 다리를 대각선 뒤로 빼며 앉아요. 일어나며 팔을 위로."]
 ];
-const SEG0=[[0,60.03],[60.03,120.07],[120.07,170.1],[170.1,224.13],[224.13,276.17],[276.17,336.23],[336.23,383.27],[383.27,443.3],[443.3,503.4],[503.4,563.47],[563.47,591.5],[591.5,645.57],[645.57,705.63]];
+const SEG0=[[0,60.03],[60.03,120.07],[120.07,170.1],[170.1,224.13],[224.13,276.17],[276.17,336.23],[336.23,383.27],[383.27,443.3],[443.3,503.4],[503.4,563.47],[563.47,591.5],[591.5,649.53],[649.53,709.6]];
 const $=id=>document.getElementById(id);
-const DURS=[30,45,60,90],RSTS=[0,10,15],KEY="wt-set-v3";
+const DURS=[30,45,60,90],RSTS=[0,10,15],KEY="wt-set-v4";
 let cfg={d:60,r:0,s:true,v:0.8,crop:false,seg:SEG0.map(a=>a.slice())};
-try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){o=JSON.parse(localStorage.getItem("wt-set-v2")||"{}");delete o.seg}Object.assign(cfg,o);if(!Array.isArray(cfg.seg)||cfg.seg.length!==M.length)cfg.seg=SEG0.map(a=>a.slice())}catch(e){}
+try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){o=JSON.parse(localStorage.getItem("wt-set-v3")||localStorage.getItem("wt-set-v2")||"{}");delete o.seg}Object.assign(cfg,o);if(!Array.isArray(cfg.seg)||cfg.seg.length!==M.length)cfg.seg=SEG0.map(a=>a.slice())}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 
 let segs=[],si=0,acc=0,t0=0,run=false,done=false,ctx=null,out=null,nodes=[],wl=null;
