@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>13동작 워밍업 타이머</title>
-<meta name="claude:search" content="13가지 워밍업 동작을 정해진 시간마다 자동으로 넘겨주는 영상형 인터벌 운동 타이머입니다. 휴대폰에 있는 동작 클립 영상을 불러오면 동작별 시연 영상이 화면 전체에 반복 재생되고, 동작이 바뀌기 5초 전부터 5, 4, 3, 2, 1 숫자가 영상 위에 크게 겹쳐 보이며 띠 띠 띠 띠 띠이 소리가 납니다. 한국어 음성 안내와 앱이 만드는 운동용 배경 비트, 한글 동작 이름과 요령, 동작 시간·휴식·소리·영상 구간 설정이 있고 휴대폰 홈 화면에 앱처럼 설치할 수 있습니다. 핑크 포인트의 전체 화면 HIIT·서킷 타이머 형태입니다.">
+<meta name="claude:search" content="13가지 워밍업 동작을 정해진 시간마다 자동으로 넘겨주는 영상형 인터벌 운동 타이머입니다. 휴대폰에 있는 동작 클립 영상을 불러오면 동작별 시연 영상이 화면 전체에 반복 재생되고, 동작이 바뀌기 5초 전부터 5, 4, 3, 2, 1 숫자가 영상 위에 크게 겹쳐 보이며 띠 띠 띠 띠 띠이 소리가 납니다. 녹음된 한국어 음성 안내와 앱이 만드는 운동용 배경 비트, 한글 동작 이름과 요령, 동작 시간·휴식·소리·영상 구간 설정이 있고 휴대폰 홈 화면에 앱처럼 설치할 수 있습니다. 핑크 포인트의 전체 화면 HIIT·서킷 타이머 형태입니다.">
 <meta name="theme-color" content="#120d0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -69,7 +69,7 @@ h1{margin:2px 0 0;font:800 clamp(30px,8.6vw,44px)/1.12 "Pretendard",sans-serif;l
 </style>
   <header class="top">
     <div>
-      <div class="lab" id="lab">시작하면 8초 준비 후 출발</div>
+      <div class="lab" id="lab">시작하면 잠시 준비 후 출발</div>
       <h1 id="nm">제자리 홉</h1>
       <div class="en" id="en">Hop</div>
       <div class="nx" id="nx">다음 · <b>바디 웨이브</b></div>
@@ -162,7 +162,7 @@ h1{margin:2px 0 0;font:800 clamp(30px,8.6vw,44px)/1.12 "Pretendard",sans-serif;l
     <p class="note">동작이 바뀌기 5초 전부터 숫자와 함께 띠·띠·띠·띠·띠이~ 소리가 나요. 아이폰은 무음 모드를 끄면 소리가 나요. 시간이나 휴식을 바꾸면 처음부터 다시 시작해요.</p>
     <h3>음성 안내</h3>
     <div class="seg"><button id="tts" aria-pressed="true">켜짐</button><button id="ttstest">음성 듣기</button></div>
-    <p class="note">동작이 시작될 때 이름과 요령을, 끝나기 12초 전에 다음 동작을 한국어 음성으로 알려줘요.</p>
+    <p class="note">동작이 시작될 때 이름과 요령을, 끝나기 12초 전에 다음 동작을 알려줘요. 숏츠 나레이션과 같은 Tova 목소리예요. 음성 파일을 못 불러오면 휴대폰 기본 음성으로 대신 읽어요.</p>
     <h3>배경음악</h3>
     <div class="seg"><button id="mus" aria-pressed="true">켜짐</button><input id="mvol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="음악 음량"><button id="mustest">음악 듣기</button></div>
     <div class="seg" id="bpm" style="margin-top:8px"></div>
@@ -214,7 +214,7 @@ const rem=()=>segs[si].d*1000-el();
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const txt=(e,x)=>{if(e.textContent!==x)e.textContent=x};
 
-function build(){segs=[{t:"p",i:0,d:8}];M.forEach((m,i)=>{segs.push({t:"m",i,d:cfg.d});if(cfg.r&&i<M.length-1)segs.push({t:"r",i:i+1,d:cfg.r})})}
+function build(){segs=[{t:"p",i:0,d:9}];M.forEach((m,i)=>{segs.push({t:"m",i,d:cfg.d});if(cfg.r&&i<M.length-1)segs.push({t:"r",i:i+1,d:cfg.r})})}
 const mseg=i=>segs.findIndex(s=>s.t==="m"&&s.i===i);
 
 /* 소리: 오디오 시계에 미리 예약 */
@@ -222,6 +222,7 @@ function audio(){
   if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();out=ctx.createGain();out.connect(ctx.destination)}
   out.gain.value=cfg.v;
   if(ctx.state!=="running")ctx.resume().catch(()=>{});
+  decodeAll();
 }
 function tone(w,len,f){
   const o=ctx.createOscillator(),g=ctx.createGain();
@@ -289,16 +290,31 @@ function say(text){
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ko-KR";if(koV)u.voice=koV;u.rate=1.05;u.volume=1;
     u.onstart=()=>{talking=true};u.onend=u.onerror=()=>{talking=false};speechSynthesis.speak(u)}catch(e){}
 }
-function hush(){talking=false;if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+/* 녹음된 안내 음성(숏츠 나레이션과 같은 Tova 목소리). 못 불러오면 휴대폰 음성으로 대신 읽음 */
+const VKEYS=["p","rest","fin","last"].concat(M.map((m,i)=>"s"+String(i+1).padStart(2,"0")),M.slice(1).map((m,i)=>"n"+String(i+1).padStart(2,"0")));
+const vraw={},vbuf={};let vsrc=null;
+VKEYS.forEach(k=>{try{fetch("voice/"+k+".mp3").then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){vraw[k]=b;decodeV(k)}}).catch(()=>{})}catch(e){}});
+const vdec={};
+function decodeV(k){if(!ctx||!vraw[k]||vbuf[k])return;const b=vraw[k];vraw[k]=null;vdec[k]=new Promise(res=>{try{ctx.decodeAudioData(b,d=>{vbuf[k]=d;res()},()=>res())}catch(e){res()}})}
+function decodeAll(){VKEYS.forEach(decodeV)}
+function voiceOut(){if(!ctx)return null;if(!voiceOut.g){voiceOut.g=ctx.createGain();voiceOut.g.gain.value=1;voiceOut.g.connect(ctx.destination)}return voiceOut.g}
+function playBuf(key){hush();try{const s=ctx.createBufferSource();s.buffer=vbuf[key];s.connect(voiceOut());s.onended=()=>{if(vsrc===s){vsrc=null;talking=false}};vsrc=s;talking=true;s.start()}catch(e){}}
+function speak(key,text){
+  if(!cfg.tts)return;
+  if(ctx&&vbuf[key])return playBuf(key);
+  if(vdec[key]){let ok=false;vdec[key].then(()=>{if(!ok&&vbuf[key]&&run){ok=true;playBuf(key)}});setTimeout(()=>{if(!ok){ok=true;say(text)}},900);return}
+  say(text);
+}
+function hush(){talking=false;if(vsrc){try{vsrc.stop()}catch(e){}vsrc=null}if(TTS)try{speechSynthesis.cancel()}catch(e){}}
 function announce(){
   if(!run||done)return;const s=segs[si],r=rem();
   if(!said.has(si+"s")){said.add(si+"s");
-    if(s.t==="p")say(`준비하세요. 첫 동작은 ${M[0][1]}입니다.`);
-    else if(s.t==="r")say(`휴식. 다음은 ${M[s.i][1]}.`);
-    else say(`${s.i+1}번, ${M[s.i][1]}. ${M[s.i][2]}`);
+    if(s.t==="p")speak("p",`준비하세요. 첫 동작은 ${M[0][1]}입니다.`);
+    else if(s.t==="r")speak("rest","잠깐 쉬어요. 숨을 고르세요.");
+    else speak("s"+String(s.i+1).padStart(2,"0"),`${s.i+1}번, ${M[s.i][1]}. ${M[s.i][2]}`);
   }
   if(s.t==="m"&&s.d>=25&&r<=12000&&r>6500&&!said.has(si+"n")){said.add(si+"n");
-    say(s.i===M.length-1?"마지막 동작, 10초 남았어요. 힘내세요.":`10초 남았어요. 다음은 ${M[s.i+1][1]}.`);
+    s.i===M.length-1?speak("last","마지막 동작, 10초 남았어요. 힘내세요."):speak("n"+String(s.i+1).padStart(2,"0"),`10초 남았어요. 다음은 ${M[s.i+1][1]}.`);
   }
 }
 
@@ -346,7 +362,7 @@ function go(n){
 }
 function prev(){const s=segs[si];go(s.t==="m"&&el()>3000?mseg(s.i):mseg(Math.max(0,s.i-1)))}
 function next(){const s=segs[si];const i=s.t==="m"?s.i+1:s.i;i>=M.length?(finish(),render()):go(mseg(i))}
-function finish(){run=false;done=true;si=segs.length-1;acc=segs[si].d*1000;cancel();chime();sleep();syncPlay();stopMusic();setTimeout(()=>say("수고했어요. 오늘 워밍업을 모두 마쳤어요."),900)}
+function finish(){run=false;done=true;si=segs.length-1;acc=segs[si].d*1000;cancel();chime();sleep();syncPlay();stopMusic();setTimeout(()=>speak("fin","수고했어요. 오늘 워밍업을 모두 마쳤어요."),900)}
 function tick(){
   if(run){
     let r=rem();
@@ -379,7 +395,7 @@ function render(){
   const c=fin?String(sec):"";
   if(c!==lastCd){cd.textContent=c;cd.classList.remove("go");if(c){void cd.offsetWidth;cd.classList.add("go")}lastCd=c}
   txt($("sec"),done?"끝":idle?fmt(cfg.d):fmt(sec));
-  txt($("lab"),done?"오늘 워밍업 완료":idle?"시작하면 8초 준비 후 출발":s.t==="p"?"준비":s.t==="r"?"휴식 · 다음 동작 미리보기":(run?"":"일시정지 · ")+`동작 ${i+1} / ${M.length}`);
+  txt($("lab"),done?"오늘 워밍업 완료":idle?"시작하면 잠시 준비 후 출발":s.t==="p"?"준비":s.t==="r"?"휴식 · 다음 동작 미리보기":(run?"":"일시정지 · ")+`동작 ${i+1} / ${M.length}`);
   txt($("nm"),done?"수고했어요":m[1]);
   txt($("en"),done?`${M.length}개 동작 · ${fmt(M.length*cfg.d+(M.length-1)*cfg.r)}`:m[0]);
   txt($("ph").firstElementChild,m[1]);
@@ -420,7 +436,7 @@ vol.oninput=()=>{cfg.v=+vol.value;save();if(out)out.gain.value=cfg.v};
 const tog=(id,key,after)=>{const b=$(id);const ui=()=>{b.setAttribute("aria-pressed",cfg[key]);b.textContent=cfg[key]?"켜짐":"꺼짐"};ui();b.onclick=()=>{cfg[key]=!cfg[key];save();ui();after&&after()}};
 tog("tts","tts",()=>{if(!cfg.tts)hush()});
 tog("mus","m",()=>{audio();cfg.m&&run?startMusic():stopMusic()});
-$("ttstest").onclick=()=>{const t=cfg.tts;cfg.tts=true;say(`3번, ${M[2][1]}. ${M[2][2]}`);cfg.tts=t};
+$("ttstest").onclick=()=>{audio();const t=cfg.tts;cfg.tts=true;speak("s03",`3번, ${M[2][1]}. ${M[2][2]}`);cfg.tts=t};
 const mvol=$("mvol");mvol.value=cfg.mv;mvol.oninput=()=>{cfg.mv=+mvol.value;save();musGain()};
 let preview=0;
 $("mustest").onclick=()=>{audio();if(!ctx||run)return;const m=cfg.m;cfg.m=true;startMusic();cfg.m=m;clearTimeout(preview);preview=setTimeout(()=>{if(!run)stopMusic()},7000)};
@@ -466,6 +482,7 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(run){wake();if(ctx&&ctx.state!=="running")ctx.resume().catch(()=>{});syncPlay()}tick()}});
 
+try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!ctx){ctx=new A();out=ctx.createGain();out.gain.value=cfg.v;out.connect(ctx.destination)}}catch(e){}
 build();render();
 dbGet().then(b=>{if(b)useBlob(b,b.name||"")});
 (function loop(){tick();loopClip();requestAnimationFrame(loop)})();
