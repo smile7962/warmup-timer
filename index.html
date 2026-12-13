@@ -199,11 +199,11 @@ const M=[
 ["Chest Opener","체스트 오프너","무릎을 살짝 굽히고 상체를 숙인 채, 팔을 앞에서 교차했다가 양옆으로 크게 벌려 가슴을 열어요."],
 ["Curtsy","커트시 런지","손은 가슴 앞에 모으고 한 다리를 대각선 뒤로 빼며 앉아요. 일어나며 팔을 위로."]
 ];
-const SEG0=[[0,60.03],[60.03,120.07],[120.07,170.1],[170.1,224.13],[224.13,276.17],[276.17,336.23],[336.23,383.27],[383.27,443.3],[443.3,503.4],[503.4,563.47],[563.47,591.5],[591.5,649.53],[649.53,709.6]];
+const SEG0=[[0,60.0],[60.0,121.133],[121.133,181.8],[181.8,243.867],[243.867,305.067],[305.067,363.467],[363.467,424.667],[424.667,489.067],[489.067,546.733],[546.733,606.0],[606.0,664.4],[664.4,724.633],[724.633,781.433]];
 const $=id=>document.getElementById(id);
-const DURS=[30,45,60,90],RSTS=[0,10,15],KEY="wt-set-v4";
+const DURS=[30,45,60,90],RSTS=[0,10,15],KEY="wt-set-v5";
 let cfg={d:60,r:0,s:true,v:0.8,crop:false,tts:true,m:true,mv:0.5,bpm:120,seg:SEG0.map(a=>a.slice())};
-try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){o=JSON.parse(localStorage.getItem("wt-set-v3")||localStorage.getItem("wt-set-v2")||"{}");delete o.seg}Object.assign(cfg,o);if(!Array.isArray(cfg.seg)||cfg.seg.length!==M.length)cfg.seg=SEG0.map(a=>a.slice())}catch(e){}
+try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){o=JSON.parse(localStorage.getItem("wt-set-v4")||localStorage.getItem("wt-set-v3")||localStorage.getItem("wt-set-v2")||"{}");delete o.seg}Object.assign(cfg,o);if(!Array.isArray(cfg.seg)||cfg.seg.length!==M.length)cfg.seg=SEG0.map(a=>a.slice())}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 
 let segs=[],si=0,acc=0,t0=0,run=false,done=false,ctx=null,out=null,nodes=[],wl=null;
